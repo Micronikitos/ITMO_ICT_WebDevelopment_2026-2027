@@ -1,0 +1,1703 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../lr2/report/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>ЛР3 — Аэропорт (DRF + PostgreSQL) - Веб-программирование. Моломожнов Никита, к3340</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no3" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование. Моломожнов Никита, к3340" class="md-header__button md-logo" aria-label="Веб-программирование. Моломожнов Никита, к3340" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Моломожнов Никита, к3340
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ЛР3 — Аэропорт (DRF + PostgreSQL)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование. Моломожнов Никита, к3340" class="md-nav__button md-logo" aria-label="Веб-программирование. Моломожнов Никита, к3340" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Моломожнов Никита, к3340
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1 — Работа с сокетами
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr2/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2 — Табло авиаперелётов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3 — Аэропорт (DRF + PostgreSQL)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3 — Аэропорт (DRF + PostgreSQL)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Предметная область
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Модель данных
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Модель данных">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#related_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        related_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CRUD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенные объекты (требование ЛР3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#djoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Djoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Аналитические запросы (вариант 14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Важные блоки кода
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Важные блоки кода">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#m2m-through" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель с m2m через through
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#m2m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенный сериализатор (m2m)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generic-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generic-вьюха
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитика: агрегация + аннотация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитика: свободные места
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#userserializer-djoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кастомный UserSerializer для Djoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Настройки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-31-django-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Практика 3.1 — запросы Django ORM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Практика 3.1 — запросы Django ORM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фильтрация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Агрегация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-32-django-rest-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Практика 3.2 — Django REST Framework
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Практика 3.2 — Django REST Framework">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Установка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сериализаторы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#djoser_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Djoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка вложенности
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Предметная область
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Модель данных
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Модель данных">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связи
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#related_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        related_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CRUD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенные объекты (требование ЛР3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#djoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Djoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Аналитические запросы (вариант 14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Важные блоки кода
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Важные блоки кода">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#m2m-through" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель с m2m через through
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#m2m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенный сериализатор (m2m)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generic-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generic-вьюха
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитика: агрегация + аннотация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитика: свободные места
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#userserializer-djoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Кастомный UserSerializer для Djoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Настройки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-31-django-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Практика 3.1 — запросы Django ORM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Практика 3.1 — запросы Django ORM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фильтрация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Агрегация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-32-django-rest-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Практика 3.2 — Django REST Framework
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Практика 3.2 — Django REST Framework">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Установка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сериализаторы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#djoser_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Djoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка вложенности
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no3">Лабораторная работа №3 — Аэропорт</h1>
+<p><strong>Студент:</strong> Моломожнов Никита Владимирович<br />
+<strong>Группа:</strong> к3340<br />
+<strong>Вариант:</strong> 14 — Аэропорт</p>
+<hr />
+<h2 id="1">1. Предметная область</h2>
+<p>Программная система для администрации аэропорта компании-авиаперевозчика.</p>
+<p>Функционал:
+- учёт авиакомпаний, самолётов, типов самолётов;
+- маршруты, рейсы, транзитные посадки;
+- экипажи, сотрудники, допуски к рейсам;
+- CRUD через REST API;
+- 6 аналитических запросов из варианта;
+- регистрация/авторизация по токенам через Djoser.</p>
+<hr />
+<h2 id="2">2. Модель данных</h2>
+<p>12 таблиц, 15 FK-связей, 1 m2m через <code>through</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Поля</th>
+<th>Связи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CompanyType</strong></td>
+<td>name</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Company</strong></td>
+<td>name</td>
+<td>company_type → CompanyType (<code>related_name="companies"</code>)</td>
+</tr>
+<tr>
+<td><strong>AircraftType</strong></td>
+<td>model, manufacturer</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Aircraft</strong></td>
+<td>register_number, seats, speed, status (choices: operational / repair)</td>
+<td>aircraft_type → AircraftType (<code>aircrafts</code>), company → Company (<code>aircrafts</code>)</td>
+</tr>
+<tr>
+<td><strong>Airport</strong></td>
+<td>name, city</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Route</strong></td>
+<td>distance</td>
+<td>departure_airport → Airport (<code>departure_routes</code>), destination_airport → Airport (<code>destination_routes</code>)</td>
+</tr>
+<tr>
+<td><strong>Flight</strong></td>
+<td>flight_number, departure_dt, arrival_dt, tickets_sold</td>
+<td>route → Route (<code>flights</code>), aircraft → Aircraft (<code>flights</code>), crew → Crew (<code>flights</code>)</td>
+</tr>
+<tr>
+<td><strong>TransitStop</strong></td>
+<td>arrival_dt, departure_dt</td>
+<td>flight → Flight (<code>transit_stops</code>), airport → Airport (<code>transit_stops</code>)</td>
+</tr>
+<tr>
+<td><strong>Crew</strong></td>
+<td>name</td>
+<td>employees = <code>ManyToManyField(Employee, through='CrewMember', related_name='crews')</code></td>
+</tr>
+<tr>
+<td><strong>CrewMember</strong></td>
+<td>role</td>
+<td>crew → Crew (<code>members</code>), employee → Employee (<code>crew_memberships</code>)</td>
+</tr>
+<tr>
+<td><strong>Employee</strong></td>
+<td>full_name, birth_date, education, experience_years, passport_data, employment_status, hire_date, fire_date</td>
+<td>company → Company (<code>employees</code>)</td>
+</tr>
+<tr>
+<td><strong>Admission</strong></td>
+<td>is_allowed, issue_date</td>
+<td>employee → Employee (<code>admissions</code>), flight → Flight (<code>admissions</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">Связи</h3>
+<ul>
+<li>CompanyType (1) → Company (N)</li>
+<li>Company (1) → Aircraft (N), Employee (N)</li>
+<li>AircraftType (1) → Aircraft (N)</li>
+<li>Airport (1) → Route (N) — departure_airport, destination_airport</li>
+<li>Route (1) → Flight (N)</li>
+<li>Aircraft (1) → Flight (N)</li>
+<li>Crew (1) → Flight (N)</li>
+<li>Flight (1) → TransitStop (N)</li>
+<li>Airport (1) → TransitStop (N)</li>
+<li><strong>Crew (M) ↔ Employee (M)</strong> — через CrewMember</li>
+<li>Employee (1) → Admission (N)</li>
+<li>Flight (1) → Admission (N)</li>
+</ul>
+<h3 id="related_name"><code>related_name</code></h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>related_name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company.company_type</td>
+<td>companies</td>
+</tr>
+<tr>
+<td>Aircraft.aircraft_type</td>
+<td>aircrafts</td>
+</tr>
+<tr>
+<td>Aircraft.company</td>
+<td>aircrafts</td>
+</tr>
+<tr>
+<td>Route.departure_airport</td>
+<td>departure_routes</td>
+</tr>
+<tr>
+<td>Route.destination_airport</td>
+<td>destination_routes</td>
+</tr>
+<tr>
+<td>Flight.route / aircraft / crew</td>
+<td>flights</td>
+</tr>
+<tr>
+<td>TransitStop.flight / airport</td>
+<td>transit_stops</td>
+</tr>
+<tr>
+<td>CrewMember.crew</td>
+<td>members</td>
+</tr>
+<tr>
+<td>CrewMember.employee</td>
+<td>crew_memberships</td>
+</tr>
+<tr>
+<td>Employee.company</td>
+<td>employees</td>
+</tr>
+<tr>
+<td>Admission.employee / flight</td>
+<td>admissions</td>
+</tr>
+<tr>
+<td>Crew.employees (m2m)</td>
+<td>crews</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Таблицы в PostgreSQL" src="../img/postgres_tables.png" /></p>
+<hr />
+<h2 id="3-api">3. API</h2>
+<p>Базовый префикс: <code>/api/airport/</code></p>
+<h3 id="crud">CRUD</h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET, POST</td>
+<td><code>/companies/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/companies/&lt;id&gt;/</code></td>
+<td>компания + aircrafts + employees</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/aircrafts/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/aircrafts/&lt;id&gt;/</code></td>
+<td>самолёт + flights</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/flights/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/flights/&lt;id&gt;/</code></td>
+<td>рейс + route + aircraft + crew + transit_stops</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/crews/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/crews/&lt;id&gt;/</code></td>
+<td>экипаж + members[].employee</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/employees/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/employees/&lt;id&gt;/</code></td>
+<td>сотрудник + crews (m2m)</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/airports/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/airports/&lt;id&gt;/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/routes/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/routes/&lt;id&gt;/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/crew-members/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/crew-members/&lt;id&gt;/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/admissions/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/admissions/&lt;id&gt;/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/transit-stops/</code></td>
+<td>список / создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/transit-stops/&lt;id&gt;/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/company-types/&lt;id&gt;/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/aircraft-types/&lt;id&gt;/</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="3">Вложенные объекты (требование ЛР3)</h3>
+<p><strong>o2m:</strong>
+- <code>GET /api/airport/companies/&lt;id&gt;/</code> → <code>aircrafts[]</code>, <code>employees[]</code>
+- <code>GET /api/airport/flights/&lt;id&gt;/</code> → <code>transit_stops[]</code>, <code>crew.members[].employee</code>
+- <code>GET /api/airport/crews/&lt;id&gt;/</code> → <code>members[].employee</code></p>
+<p><strong>m2m:</strong>
+- <code>GET /api/airport/employees/&lt;id&gt;/</code> → <code>crews[]</code> (через <code>ManyToManyField(through='CrewMember')</code>)</p>
+<p>Пример ответа <code>/api/airport/employees/1/</code>:</p>
+<p><div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"full_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Петров Пётр Петрович"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"crews"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Экипаж A"</span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Экипаж B"</span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<img alt="m2m: экипажи сотрудника" src="../img/api_employees_crews.png" /></p>
+<p><img alt="o2m: компания → самолёты и сотрудники" src="../img/api_companies_nested.png" /></p>
+<h3 id="djoser">Djoser</h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/auth/users/</code></td>
+<td>регистрация (с кастомными полями User)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/token/login/</code></td>
+<td>получение токена</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/token/logout/</code></td>
+<td>выход</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/auth/users/me/</code></td>
+<td>текущий пользователь (нужен Authorization: Token <token>)</td>
+</tr>
+</tbody>
+</table>
+<p>Пример регистрации:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8000/auth/users/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s2">"username=testuser&amp;password=testpass123&amp;email=test@test.com&amp;passport_number=1234567890&amp;home_address=Москва&amp;nationality=Россиянин"</span>
+</code></pre></div>
+<p>Ответ:</p>
+<p><div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"username"</span><span class="p">:</span><span class="s2">"testuser"</span><span class="p">,</span><span class="nt">"email"</span><span class="p">:</span><span class="s2">"test@test.com"</span><span class="p">,</span><span class="nt">"passport_number"</span><span class="p">:</span><span class="s2">"1234567890"</span><span class="p">,</span><span class="nt">"home_address"</span><span class="p">:</span><span class="s2">"Москва"</span><span class="p">,</span><span class="nt">"nationality"</span><span class="p">:</span><span class="s2">"Россиянин"</span><span class="p">}</span>
+</code></pre></div>
+<img alt="Djoser: /auth/users/me/ с кастомными полями" src="../img/djoser_me.png" /></p>
+<hr />
+<h2 id="4-14">4. Аналитические запросы (вариант 14)</h2>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Формулировка</th>
+<th>Эндпоинт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Марка самолёта, чаще всего летающая по маршруту</td>
+<td><code>/analytics/aircraft-most-frequent-route/</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Маршруты, заполненные менее чем на XX%</td>
+<td><code>/analytics/underfilled-routes/?percent=90</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Свободные места на рейс</td>
+<td><code>/analytics/flights/&lt;id&gt;/free-seats/</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Количество самолётов в ремонте</td>
+<td><code>/analytics/aircraft-in-repair/</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Количество работников по компаниям</td>
+<td><code>/analytics/company-employees/</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Отчёт о бортах: всего и по маркам</td>
+<td><code>/analytics/company-aircrafts-report/</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Отчёт по бортам компании" src="../img/analytics_report.png" />
+Примеры ответов:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// /analytics/aircraft-in-repair/</span>
+<span class="p">{</span><span class="nt">"aircraft_in_repair"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span>
+
+<span class="c1">// /analytics/flights/1/free-seats/</span>
+<span class="p">{</span><span class="nt">"flight_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"flight_number"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SU-100"</span><span class="p">,</span><span class="w"> </span><span class="nt">"seats_total"</span><span class="p">:</span><span class="w"> </span><span class="mi">180</span><span class="p">,</span><span class="w"> </span><span class="nt">"tickets_sold"</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="nt">"free_seats"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">}</span>
+
+<span class="c1">// /analytics/company-employees/</span>
+<span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"company__name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Администрация аэропорта"</span><span class="p">,</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"company__name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Аэрофлот"</span><span class="p">,</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">}</span>
+<span class="p">]</span>
+
+<span class="c1">// /analytics/company-aircrafts-report/</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="nt">"total_aircrafts"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"by_type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="nt">"aircraft_type__model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"737-800"</span><span class="p">,</span><span class="w"> </span><span class="nt">"aircraft_type__manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Boeing"</span><span class="p">,</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="nt">"aircraft_type__model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A320"</span><span class="p">,</span><span class="w"> </span><span class="nt">"aircraft_type__manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Airbus"</span><span class="p">,</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="nt">"aircraft_type__model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SSJ-100"</span><span class="p">,</span><span class="w"> </span><span class="nt">"aircraft_type__manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sukhoi"</span><span class="p">,</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="5">5. Важные блоки кода</h2>
+<h3 id="m2m-through">Модель с m2m через through</h3>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Crew</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">employees</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">(</span>
+        <span class="s1">'Employee'</span><span class="p">,</span> <span class="n">through</span><span class="o">=</span><span class="s1">'CrewMember'</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'crews'</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+</code></pre></div>
+<h3 id="m2m">Вложенный сериализатор (m2m)</h3>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">EmployeeFullSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+    <span class="n">crews</span> <span class="o">=</span> <span class="n">CrewSerializer</span><span class="p">(</span><span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Employee</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"full_name"</span><span class="p">,</span> <span class="s2">"birth_date"</span><span class="p">,</span> <span class="s2">"education"</span><span class="p">,</span>
+                  <span class="s2">"experience_years"</span><span class="p">,</span> <span class="s2">"passport_data"</span><span class="p">,</span> <span class="s2">"company"</span><span class="p">,</span>
+                  <span class="s2">"employment_status"</span><span class="p">,</span> <span class="s2">"hire_date"</span><span class="p">,</span> <span class="s2">"fire_date"</span><span class="p">,</span> <span class="s2">"crews"</span><span class="p">]</span>
+</code></pre></div>
+<h3 id="generic-">Generic-вьюха</h3>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">EmployeeDetailView</span><span class="p">(</span><span class="n">generics</span><span class="o">.</span><span class="n">RetrieveUpdateDestroyAPIView</span><span class="p">):</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Employee</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">EmployeeFullSerializer</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAuthenticatedOrReadOnly</span><span class="p">]</span>
+</code></pre></div>
+<h3 id="_2">Аналитика: агрегация + аннотация</h3>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">CompanyEmployeesCountView</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Employee</span><span class="o">.</span><span class="n">objects</span>
+            <span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s2">"company__name"</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s2">"id"</span><span class="p">))</span>
+            <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">"company__name"</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="_3">Аналитика: свободные места</h3>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">FlightFreeSeatsView</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
+        <span class="n">flight</span> <span class="o">=</span> <span class="n">Flight</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s2">"aircraft"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">)</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="n">flight</span><span class="o">.</span><span class="n">aircraft</span><span class="o">.</span><span class="n">seats</span> <span class="o">-</span> <span class="n">flight</span><span class="o">.</span><span class="n">tickets_sold</span>
+        <span class="k">return</span> <span class="n">Response</span><span class="p">({</span>
+            <span class="s2">"flight_id"</span><span class="p">:</span> <span class="n">flight</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">"flight_number"</span><span class="p">:</span> <span class="n">flight</span><span class="o">.</span><span class="n">flight_number</span><span class="p">,</span>
+            <span class="s2">"seats_total"</span><span class="p">:</span> <span class="n">flight</span><span class="o">.</span><span class="n">aircraft</span><span class="o">.</span><span class="n">seats</span><span class="p">,</span>
+            <span class="s2">"tickets_sold"</span><span class="p">:</span> <span class="n">flight</span><span class="o">.</span><span class="n">tickets_sold</span><span class="p">,</span>
+            <span class="s2">"free_seats"</span><span class="p">:</span> <span class="n">free</span><span class="p">,</span>
+        <span class="p">})</span>
+</code></pre></div>
+<h3 id="userserializer-djoser">Кастомный UserSerializer для Djoser</h3>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">UserSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">User</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"username"</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">,</span>
+                  <span class="s2">"passport_number"</span><span class="p">,</span> <span class="s2">"home_address"</span><span class="p">,</span> <span class="s2">"nationality"</span><span class="p">]</span>
+</code></pre></div>
+<h3 id="_4">Настройки</h3>
+<div class="highlight"><pre><span></span><code><span class="n">REST_FRAMEWORK</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"DEFAULT_AUTHENTICATION_CLASSES"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"rest_framework.authentication.TokenAuthentication"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">DJOSER</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"SERIALIZERS"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"user_create"</span><span class="p">:</span> <span class="s2">"project_first_app.serializers.UserCreateSerializer"</span><span class="p">,</span>
+        <span class="s2">"current_user"</span><span class="p">:</span> <span class="s2">"project_first_app.serializers.UserSerializer"</span><span class="p">,</span>
+        <span class="s2">"user"</span><span class="p">:</span> <span class="s2">"project_first_app.serializers.UserSerializer"</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="postgresql">PostgreSQL</h3>
+<div class="highlight"><pre><span></span><code><span class="n">DATABASES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"default"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"ENGINE"</span><span class="p">:</span> <span class="s2">"django.db.backends.postgresql"</span><span class="p">,</span>
+        <span class="s2">"NAME"</span><span class="p">:</span> <span class="s2">"airport_db"</span><span class="p">,</span>
+        <span class="s2">"USER"</span><span class="p">:</span> <span class="s2">"nikitamolomozhnov"</span><span class="p">,</span>
+        <span class="s2">"PASSWORD"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+        <span class="s2">"HOST"</span><span class="p">:</span> <span class="s2">"localhost"</span><span class="p">,</span>
+        <span class="s2">"PORT"</span><span class="p">:</span> <span class="s2">"5432"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="6-31-django-orm">6. Практика 3.1 — запросы Django ORM</h2>
+<p>Схема: автовладельцы (<code>project_first_app</code>). Данные: 6 владельцев, 5 машин, 6 удостоверений, 7 владений.</p>
+<h3 id="_5">Фильтрация</h3>
+<div class="highlight"><pre><span></span><code><span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">brand</span><span class="o">=</span><span class="s2">"Toyota"</span><span class="p">)</span>
+<span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">first_name</span><span class="o">=</span><span class="s2">"Никита"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">license</span>
+<span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">cars__color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">()</span>
+<span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">start_date__year</span><span class="o">=</span><span class="mi">2010</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="_6">Агрегация</h3>
+<div class="highlight"><pre><span></span><code><span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">aggregate</span><span class="p">(</span><span class="n">oldest</span><span class="o">=</span><span class="n">Min</span><span class="p">(</span><span class="s2">"issue_date"</span><span class="p">))</span>
+<span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">car__model_name</span><span class="o">=</span><span class="s2">"Camry"</span><span class="p">)</span><span class="o">.</span><span class="n">aggregate</span><span class="p">(</span><span class="n">latest</span><span class="o">=</span><span class="n">Max</span><span class="p">(</span><span class="s2">"start_date"</span><span class="p">))</span>
+<span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">cars_count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s2">"ownerships"</span><span class="p">))</span>
+<span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s2">"brand"</span><span class="p">)</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s2">"id"</span><span class="p">))</span>
+<span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">"license__issue_date"</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="_7">Результаты</h3>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toyota</td>
+<td>2 (Camry, Corolla)</td>
+</tr>
+<tr>
+<td>Удостоверение Никиты</td>
+<td>CC333333</td>
+</tr>
+<tr>
+<td>Владельцы красных машин</td>
+<td>Иванов, Моломожнов, Романов</td>
+</tr>
+<tr>
+<td>2010 год</td>
+<td>1 (Иванов — Camry)</td>
+</tr>
+<tr>
+<td>Самое старое удостоверение</td>
+<td>2000-02-20</td>
+</tr>
+<tr>
+<td>Позднее владение Camry</td>
+<td>2018-02-11</td>
+</tr>
+<tr>
+<td>Кол-во машин по маркам</td>
+<td>Toyota: 2, BMW: 1, Lada: 1, Kia: 1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-32-django-rest-framework">7. Практика 3.2 — Django REST Framework</h2>
+<h3 id="_8">Установка</h3>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>djangorestframework<span class="w"> </span>djoser
+</code></pre></div>
+<h3 id="_9">Сериализаторы</h3>
+<ul>
+<li><code>CarOwnerFullSerializer</code> — вложенные <code>license</code> (OneToOne) и <code>ownerships</code> (o2m).</li>
+<li><code>CarFullSerializer</code> — вложенные <code>owners</code> (m2m) и <code>ownerships</code> (o2m).</li>
+</ul>
+<h3 id="generics">Generics</h3>
+<ul>
+<li><code>ListCreateAPIView</code> — список + создание.</li>
+<li><code>RetrieveUpdateDestroyAPIView</code> — чтение / обновление / удаление.</li>
+</ul>
+<h3 id="djoser_1">Djoser</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8000/auth/users/<span class="w"> </span>-d<span class="w"> </span><span class="s2">"username=testuser&amp;password=testpass123&amp;email=test@test.com"</span>
+
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8000/auth/token/login/<span class="w"> </span>-d<span class="w"> </span><span class="s2">"username=testuser&amp;password=testpass123"</span>
+
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Token &lt;TOKEN&gt;"</span><span class="w"> </span>http://127.0.0.1:8000/auth/users/me/
+</code></pre></div>
+<h3 id="_10">Проверка вложенности</h3>
+<ul>
+<li><code>/api/owners/1/</code> → <code>license</code>, <code>ownerships[].car</code>.</li>
+<li><code>/api/cars/&lt;id&gt;/</code> → <code>owners[]</code>, <code>ownerships[]</code>.</li>
+</ul>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
